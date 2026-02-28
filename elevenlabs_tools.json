@@ -1,0 +1,142 @@
+{
+  "comment": "Paste each tool object into your ElevenLabs Agent > Tools configuration.",
+  "base_url": "http://localhost:5000",
+  "auth_note": "Replace YOUR_DOCTOR_TOKEN below with the token returned from POST /api/auth/login",
+
+  "tools": [
+
+    {
+      "name": "get_today_schedule",
+      "description": "Get all of today's appointments for the doctor.",
+      "method": "POST",
+      "url": "http://localhost:5000/api/voice/command",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer YOUR_DOCTOR_TOKEN"
+      },
+      "body": {
+        "intent": "TODAY_SCHEDULE",
+        "parameters": {}
+      },
+      "response_field": "speech"
+    },
+
+    {
+      "name": "cancel_appointment",
+      "description": "Cancel a specific appointment by ID. Optionally provide a reason.",
+      "method": "POST",
+      "url": "http://localhost:5000/api/voice/command",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer YOUR_DOCTOR_TOKEN"
+      },
+      "body": {
+        "intent": "CANCEL",
+        "parameters": {
+          "appointment_id": "{{appointment_id}}",
+          "reason": "{{reason}}"
+        }
+      },
+      "parameters": [
+        { "name": "appointment_id", "type": "integer", "description": "The numeric ID of the appointment to cancel", "required": true },
+        { "name": "reason",         "type": "string",  "description": "Optional cancellation reason", "required": false }
+      ],
+      "response_field": "speech"
+    },
+
+    {
+      "name": "reschedule_appointment",
+      "description": "Reschedule an appointment to a new time slot.",
+      "method": "POST",
+      "url": "http://localhost:5000/api/voice/command",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer YOUR_DOCTOR_TOKEN"
+      },
+      "body": {
+        "intent": "RESCHEDULE",
+        "parameters": {
+          "appointment_id": "{{appointment_id}}",
+          "new_start_time": "{{new_start_time}}",
+          "new_end_time":   "{{new_end_time}}"
+        }
+      },
+      "parameters": [
+        { "name": "appointment_id", "type": "integer", "description": "Appointment ID to reschedule", "required": true },
+        { "name": "new_start_time", "type": "string",  "description": "New start time in ISO 8601 format, e.g. 2025-01-15T10:00:00", "required": true },
+        { "name": "new_end_time",   "type": "string",  "description": "New end time in ISO 8601 format, e.g. 2025-01-15T10:30:00", "required": true }
+      ],
+      "response_field": "speech"
+    },
+
+    {
+      "name": "mark_no_show",
+      "description": "Mark a patient as a no-show for their appointment.",
+      "method": "POST",
+      "url": "http://localhost:5000/api/voice/command",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer YOUR_DOCTOR_TOKEN"
+      },
+      "body": {
+        "intent": "NO_SHOW",
+        "parameters": {
+          "appointment_id": "{{appointment_id}}"
+        }
+      },
+      "parameters": [
+        { "name": "appointment_id", "type": "integer", "description": "Appointment ID to mark as no-show", "required": true }
+      ],
+      "response_field": "speech"
+    },
+
+    {
+      "name": "block_time_slot",
+      "description": "Block a time slot on the doctor's schedule to prevent new bookings.",
+      "method": "POST",
+      "url": "http://localhost:5000/api/voice/command",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer YOUR_DOCTOR_TOKEN"
+      },
+      "body": {
+        "intent": "BLOCK",
+        "parameters": {
+          "start_time": "{{start_time}}",
+          "end_time":   "{{end_time}}",
+          "reason":     "{{reason}}"
+        }
+      },
+      "parameters": [
+        { "name": "start_time", "type": "string", "description": "Block start in ISO 8601 format", "required": true },
+        { "name": "end_time",   "type": "string", "description": "Block end in ISO 8601 format",   "required": true },
+        { "name": "reason",     "type": "string", "description": "Reason for blocking the slot",   "required": false }
+      ],
+      "response_field": "speech"
+    },
+
+    {
+      "name": "search_appointments",
+      "description": "Search appointments by patient name or date/time string.",
+      "method": "POST",
+      "url": "http://localhost:5000/api/voice/command",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer YOUR_DOCTOR_TOKEN"
+      },
+      "body": {
+        "intent": "SEARCH",
+        "parameters": {
+          "patient_name": "{{patient_name}}",
+          "time":         "{{time}}"
+        }
+      },
+      "parameters": [
+        { "name": "patient_name", "type": "string", "description": "Full or partial patient name to search", "required": false },
+        { "name": "time",         "type": "string", "description": "Date or time string to filter by, e.g. 2025-01-15", "required": false }
+      ],
+      "response_field": "speech"
+    }
+
+  ]
+}

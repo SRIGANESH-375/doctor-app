@@ -1,0 +1,6 @@
+Flask>=3.0.0
+PyJWT>=2.7.0
+python-dateutil>=2.9.0
+# Install these if not already present:
+# Flask-SQLAlchemy>=3.1.0
+# Flask-CORS>=4.0.0

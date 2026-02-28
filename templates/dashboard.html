@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — MediSchedule</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+<!-- ── Top Bar ── -->
+<header class="topbar">
+  <div class="topbar-left">
+    <span class="logo-icon">🩺</span>
+    <span class="logo-text">MediSchedule</span>
+  </div>
+  <div class="topbar-right">
+    <span id="doctor-greeting" class="greeting"></span>
+    <button class="btn btn-ghost" id="logout-btn">Sign Out</button>
+  </div>
+</header>
+
+<!-- ── Main ── -->
+<main class="container">
+
+  <!-- Date Banner -->
+  <div class="date-banner">
+    <h2 id="today-label">Today's Appointments</h2>
+    <span id="today-date" class="date-chip"></span>
+  </div>
+
+  <!-- Action Bar -->
+  <div class="action-bar">
+    <div class="search-row">
+      <input type="text" id="search-input" placeholder="Search patient name…" />
+      <button class="btn btn-secondary" id="search-btn">🔍 Search</button>
+      <button class="btn btn-secondary" id="refresh-btn">↻ Refresh</button>
+    </div>
+    <button class="btn btn-warning" id="block-slot-btn">🔒 Block a Slot</button>
+  </div>
+
+  <!-- Appointment Table -->
+  <div class="table-wrap">
+    <table id="appt-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Patient</th>
+          <th>Time</th>
+          <th>Type</th>
+          <th>Status</th>
+          <th>Notes</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="appt-tbody">
+        <tr><td colspan="7" class="loading-row">Loading appointments…</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</main>
+
+<!-- ── Reschedule Modal ── -->
+<div id="reschedule-modal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <h3>Reschedule Appointment</h3>
+    <p id="reschedule-patient"></p>
+
+    <div class="form-group">
+      <label>New Start Time</label>
+      <input type="datetime-local" id="new-start" />
+    </div>
+    <div class="form-group">
+      <label>New End Time</label>
+      <input type="datetime-local" id="new-end" />
+    </div>
+
+    <div id="reschedule-error" class="error-msg hidden"></div>
+
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="cancel-modal-btn">Cancel</button>
+      <button class="btn btn-primary" id="confirm-reschedule-btn">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Block Slot Modal ── -->
+<div id="block-modal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <h3>Block a Time Slot</h3>
+
+    <div class="form-group">
+      <label>Start Time</label>
+      <input type="datetime-local" id="block-start" />
+    </div>
+    <div class="form-group">
+      <label>End Time</label>
+      <input type="datetime-local" id="block-end" />
+    </div>
+    <div class="form-group">
+      <label>Reason (optional)</label>
+      <input type="text" id="block-reason" placeholder="e.g. Conference, Lunch break" />
+    </div>
+
+    <div id="block-error" class="error-msg hidden"></div>
+
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="close-block-modal-btn">Cancel</button>
+      <button class="btn btn-warning" id="confirm-block-btn">Block Slot</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Toast ── -->
+<div id="toast" class="toast hidden"></div>
+
+<script src="/static/js/dashboard.js"></script>
+</body>
+</html>
